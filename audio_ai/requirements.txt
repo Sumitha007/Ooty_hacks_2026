@@ -1,0 +1,14 @@
+# Wildlife Audio AI dependencies
+# Versions observed in the working Google Colab environment
+
+birdnet==1.8.0
+numpy==2.4.6
+pandas==2.2.3
+librosa==0.11.0
+tensorflow==2.22.0
+onnxruntime==1.32.0
+soundfile==0.14.0
+
+# Perch 2.0
+# Installed from the official Google Research repository
+git+https://github.com/google-research/perch-hoplite.git

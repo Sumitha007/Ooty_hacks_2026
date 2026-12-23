@@ -1,0 +1,6 @@
+actual_animal,actual_scientific_name,top1_mammal_prediction,top1_raw_score,top1_match
+Western Roe Deer,Capreolus capreolus,Leopard,-6.39068603515625,False
+American Bison,Bison bison,Lion,-3.468230724334717,False
+Domestic Cattle,Bos taurus,Horse,-4.6571197509765625,False
+Axis Deer,Axis axis,Leopard,-7.794625282287598,False
+Blue Wildebeest,Connochaetes taurinus,Lion,-7.4717206954956055,False

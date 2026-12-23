@@ -1,0 +1,45 @@
+{
+  "model": "Perch 2.0",
+  "evaluation_type": "11-species mammal candidate ranking",
+  "recordings_evaluated": 5,
+  "top1_correct": 0,
+  "top1_accuracy": 0.0,
+  "interpretation": "Experimental results only. Mammal-specific candidate ranking is not validated for reliable species identification.",
+  "results": [
+    {
+      "actual_animal": "Western Roe Deer",
+      "actual_scientific_name": "Capreolus capreolus",
+      "top1_mammal_prediction": "Leopard",
+      "top1_raw_score": -6.39068603515625,
+      "top1_match": false
+    },
+    {
+      "actual_animal": "American Bison",
+      "actual_scientific_name": "Bison bison",
+      "top1_mammal_prediction": "Lion",
+      "top1_raw_score": -3.468230724334717,
+      "top1_match": false
+    },
+    {
+      "actual_animal": "Domestic Cattle",
+      "actual_scientific_name": "Bos taurus",
+      "top1_mammal_prediction": "Horse",
+      "top1_raw_score": -4.6571197509765625,
+      "top1_match": false
+    },
+    {
+      "actual_animal": "Axis Deer",
+      "actual_scientific_name": "Axis axis",
+      "top1_mammal_prediction": "Leopard",
+      "top1_raw_score": -7.794625282287598,
+      "top1_match": false
+    },
+    {
+      "actual_animal": "Blue Wildebeest",
+      "actual_scientific_name": "Connochaetes taurinus",
+      "top1_mammal_prediction": "Lion",
+      "top1_raw_score": -7.4717206954956055,
+      "top1_match": false
+    }
+  ]
+}
