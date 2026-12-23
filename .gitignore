@@ -1,15 +1,6 @@
 # Full camera-trap dataset (~6.1 GB, 57,864 images)
 eccv_18_all_images_sm/
 
-# Large model weight files (> 100 MB each)
-*.pt
-
-# Local SpeciesNet model bundle metadata & lookup files
-info.json
-geofence_release.*.json
-taxonomy_release.*.txt
-*.labels.*.txt
-
 # Optional full-dataset prediction output
 predictions.json
 
