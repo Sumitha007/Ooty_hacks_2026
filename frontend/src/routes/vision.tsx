@@ -51,7 +51,7 @@ function CameraTrapVisionPage() {
         w: number;
         h: number;
       }> = [];
-      let notes = "Uploaded camera-trap image analyzed via EcoNex Vision API.";
+      let notes = "Uploaded camera-trap image analyzed via VanaVerse Vision API.";
 
       try {
         const form = new FormData();
@@ -139,7 +139,7 @@ function CameraTrapVisionPage() {
   return (
     <ObservatoryShell
       title="Visual Analysis"
-      subtitle="EcoNex · Camera-trap image upload, species detection & low-quality/occlusion handling"
+      subtitle="VanaVerse · Camera-trap image upload, species detection & low-quality/occlusion handling"
       actions={
         <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow hover:bg-primary/90">
           <Upload className="h-3.5 w-3.5" />

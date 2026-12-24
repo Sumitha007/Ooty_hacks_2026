@@ -143,7 +143,7 @@ function AudioBioacousticsPage() {
   return (
     <ObservatoryShell
       title="Acoustic Analysis"
-      subtitle="EcoNex · Wildlife audio upload, waveform & spectrogram analysis, and noise separation"
+      subtitle="VanaVerse · Wildlife audio upload, waveform & spectrogram analysis, and noise separation"
       actions={
         <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow hover:bg-primary/90">
           <Upload className="h-3.5 w-3.5" />

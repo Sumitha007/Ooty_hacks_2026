@@ -3,7 +3,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-DB_PATH = Path(__file__).resolve().parent / "econex_observations.db"
+DB_PATH = Path(__file__).resolve().parent / "vanaverse_observations.db"
 
 
 def _get_conn() -> sqlite3.Connection:

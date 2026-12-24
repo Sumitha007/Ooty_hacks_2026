@@ -24,7 +24,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="EcoNex Wildlife Vision API",
+    title="VanaVerse Wildlife Vision API",
     version="1.0.0",
     lifespan=lifespan,
 )

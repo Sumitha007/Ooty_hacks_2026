@@ -73,7 +73,7 @@ export function ObservatoryShell({
             <Activity className="h-5 w-5" />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-tight">EcoNex</div>
+            <div className="text-sm font-bold tracking-tight">VanaVerse</div>
             <div className="text-[11px] font-medium text-muted-foreground">
               Biodiversity Intelligence
             </div>

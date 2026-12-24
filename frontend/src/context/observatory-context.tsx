@@ -48,7 +48,7 @@ interface ObservatoryContextValue {
 
 const ObservatoryContext = createContext<ObservatoryContextValue | null>(null);
 
-const OBSERVATIONS_STORAGE_KEY = "econex_observations_v1";
+const OBSERVATIONS_STORAGE_KEY = "vanaverse_observations_v1";
 const API_BASE = "http://127.0.0.1:8000";
 
 export function ObservatoryProvider({ children }: { children: React.ReactNode }) {

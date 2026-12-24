@@ -11,7 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { ObservatoryProvider } from "../context/observatory-context";
 import { Toaster } from "../components/ui/sonner";
 
@@ -40,9 +39,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -83,13 +79,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "EcoNex — Multimodal Biodiversity Intelligence Platform" },
+      { title: "VanaVerse — Multimodal Biodiversity Intelligence Platform" },
       {
         name: "description",
         content:
-          "EcoNex: Multimodal AI biodiversity discovery platform for acoustic analysis, camera-trap vision, open-set recognition, and ecological insights.",
+          "VanaVerse: Multimodal AI biodiversity discovery platform for acoustic analysis, camera-trap vision, open-set recognition, and ecological insights.",
       },
-      { property: "og:title", content: "EcoNex — Multimodal Biodiversity Intelligence" },
+      { property: "og:title", content: "VanaVerse — Multimodal Biodiversity Intelligence" },
       {
         property: "og:description",
         content:
