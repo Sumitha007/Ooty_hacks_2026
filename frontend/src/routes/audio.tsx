@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useObservatory } from "@/context/observatory-context";
-import { callAudioModelEndpoint, loadModelConfig } from "@/lib/model-integration";
+import { loadModelConfig } from "@/lib/model-integration";
 
 export const Route = createFileRoute("/audio")({
   head: () => ({
@@ -29,6 +29,7 @@ function AudioBioacousticsPage() {
 
   const handleAudioUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setIsUploading(true);
     const reader = new FileReader();
@@ -36,37 +37,52 @@ function AudioBioacousticsPage() {
       const audioDataUrl = typeof reader.result === "string" ? reader.result : undefined;
       const station = stations[0]!;
       const config = loadModelConfig();
-      let topPrediction = "Unclassified Acoustic Signal (Sample)";
-      let confidence = 0.42;
-      let embeddingDistance = 0.78;
-      let peakFreqHz = 2850;
-      let snrDb = 14.5;
-      let callPattern: "Whistle" | "Trill" | "Bark" | "Chorus" | "Low Pulse" | "Sweep" | "Click Train" = "Whistle";
-      let notes = "Uploaded audio recording queued for acoustic feature extraction (sample placeholder).";
+      const apiUrl =
+        config.audioModelUrl && !config.audioModelUrl.includes("/predict/audio")
+          ? config.audioModelUrl
+          : "http://127.0.0.1:8000/api/audio/analyze";
 
-      if (config.useLiveModels) {
-        try {
-          const pred = await callAudioModelEndpoint(config.audioModelUrl, file, {
-            stationId: station.id,
-            habitat: station.habitat,
-          });
-          topPrediction = pred.topPrediction;
-          confidence = pred.confidence;
-          embeddingDistance = pred.embeddingDistance;
-          peakFreqHz = pred.peakFreqHz;
-          snrDb = pred.snrDb;
-          callPattern = pred.callPattern;
-          notes = pred.explanation;
-        } catch (err) {
-          toast.error(
-            `Audio model endpoint unreachable (${err instanceof Error ? err.message : "network error"}). Showing sample placeholder.`,
-          );
+      let topPrediction = "Unknown / Environmental Noise";
+      let confidence = 0.0;
+      let durationSec = 5.0;
+      let sampleRateHz = 32000;
+      let status: "auto-identified" | "unknown-pending" = "unknown-pending";
+      let notes = "Uploaded audio analyzed via BirdNET 3.0 ONNX.";
+
+      try {
+        const form = new FormData();
+        form.append("file", file);
+        form.append("confidence_threshold", "0.5");
+        const res = await fetch(apiUrl, { method: "POST", body: form, cache: "no-store" });
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errText}`);
         }
+        const pred = (await res.json()) as {
+          durationSec: number;
+          sampleRateHz: number;
+          status: "recognized_species" | "uncertain_classification";
+          topPrediction: string;
+          confidence: number;
+          segments?: Array<{ species: string; confidence: number; startTime: number; endTime: number }>;
+        };
+        topPrediction = pred.topPrediction;
+        confidence = pred.confidence;
+        durationSec = pred.durationSec;
+        sampleRateHz = pred.sampleRateHz;
+        status = pred.status === "recognized_species" ? "auto-identified" : "unknown-pending";
+        notes = `BirdNET 3.0 ONNX (${pred.status.replaceAll("_", " ")}) · ${pred.segments?.length ?? 0} segment(s) detected`;
+      } catch (err) {
+        setIsUploading(false);
+        toast.error(
+          `Audio analysis failed: ${err instanceof Error ? err.message : "Backend unreachable"}`,
+        );
+        return;
       }
 
       const id = `obs-audio-${Date.now()}`;
       const code = `ECN-${Math.floor(1050 + Math.random() * 890)}`;
-      const isNovel = embeddingDistance >= 0.72;
+      const isNovel = status === "unknown-pending";
 
       addObservation({
         id,
@@ -78,30 +94,31 @@ function AudioBioacousticsPage() {
         habitat: station.habitat,
         coordinates: [10.42, 76.94],
         modality: "audio",
-        status: isNovel ? "unknown-pending" : "auto-identified",
+        status,
         speciesCommon: topPrediction,
-        speciesScientific: isNovel ? "Species indet." : "Acoustic prediction",
+        speciesScientific: isNovel ? "Species indet." : "BirdNET 3.0 prediction",
         taxon: isNovel ? "Unknown Taxon" : "Bird",
         conservationStatus: "DD",
         fusedConfidence: confidence,
-        noveltyScore: embeddingDistance,
+        noveltyScore: isNovel ? 1 - confidence : 0.1,
         agreementState: "single-modal",
         notes,
         audio: {
           clipName: file.name,
-          durationSec: 5.0,
-          sampleRateHz: 48000,
-          peakFreqHz,
+          durationSec,
+          sampleRateHz,
+          peakFreqHz: 2400,
           freqRangeHz: [400, 6000],
-          snrDb,
-          callPattern,
+          snrDb: 15.0,
+          callPattern: "Whistle",
           topPrediction,
           confidence,
-          embeddingDistance,
-          harmonics: [peakFreqHz],
+          embeddingDistance: isNovel ? 1 - confidence : 0.1,
+          harmonics: [2400],
           audioDataUrl,
         },
       });
+      setPatternFilter("all");
       setSelectedId(id);
       setIsUploading(false);
       toast.success(`Processed ${file.name} (${code})`);

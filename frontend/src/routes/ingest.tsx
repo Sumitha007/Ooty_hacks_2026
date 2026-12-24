@@ -151,15 +151,15 @@ function IngestAnalyzePage() {
             ? {
                 clipName: audioFileName,
                 durationSec: 5.0,
-                sampleRateHz: 48000,
-                peakFreqHz: audioPred.peakFreqHz,
+                sampleRateHz: 32000,
+                peakFreqHz: audioPred.peakFreqHz ?? 2400,
                 freqRangeHz: [300, 6000],
-                snrDb: audioPred.snrDb,
-                callPattern: audioPred.callPattern,
+                snrDb: audioPred.snrDb ?? 15.0,
+                callPattern: audioPred.callPattern ?? "Whistle",
                 topPrediction: audioPred.topPrediction,
                 confidence: audioPred.confidence,
-                embeddingDistance: audioPred.embeddingDistance,
-                harmonics: [audioPred.peakFreqHz],
+                embeddingDistance: audioPred.embeddingDistance ?? 1 - audioPred.confidence,
+                harmonics: [audioPred.peakFreqHz ?? 2400],
                 audioDataUrl,
               }
             : undefined,
@@ -184,9 +184,11 @@ function IngestAnalyzePage() {
         navigate({ to: isNovel ? "/discovery" : "/" });
         return;
       } catch (err) {
+        setIsRunning(false);
         toast.error(
-          `Live model endpoint unreachable (${err instanceof Error ? err.message : "network error"}). Using local simulation.`,
+          `Live model inference failed: ${err instanceof Error ? err.message : "network error"}`,
         );
+        return;
       }
     }
     const hasAudio = Boolean(audioFileName) || scenario !== "known-leopard";

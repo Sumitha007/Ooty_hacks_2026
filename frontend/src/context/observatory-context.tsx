@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
 import {
   FIELD_STATIONS,
   INITIAL_OBSERVATIONS,
@@ -48,8 +48,65 @@ interface ObservatoryContextValue {
 
 const ObservatoryContext = createContext<ObservatoryContextValue | null>(null);
 
+const OBSERVATIONS_STORAGE_KEY = "econex_observations_v1";
+const API_BASE = "http://127.0.0.1:8000";
+
 export function ObservatoryProvider({ children }: { children: React.ReactNode }) {
   const [observations, setObservations] = useState<WildlifeObservation[]>(INITIAL_OBSERVATIONS);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function hydrate() {
+      try {
+        const res = await fetch(`${API_BASE}/api/observations`, { cache: "no-store" });
+        if (res.ok) {
+          const data = (await res.json()) as { observations?: WildlifeObservation[] };
+          if (!cancelled && Array.isArray(data.observations) && data.observations.length > 0) {
+            const dbIds = new Set(data.observations.map((o) => o.id));
+            const merged = [
+              ...data.observations,
+              ...INITIAL_OBSERVATIONS.filter((o) => !dbIds.has(o.id)),
+            ];
+            setObservations(merged);
+            setSelectedObservationId(merged[0]?.id ?? null);
+            setHydrated(true);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to localStorage if backend is offline
+      }
+
+      try {
+        const saved = window.localStorage.getItem(OBSERVATIONS_STORAGE_KEY);
+        if (!cancelled && saved) {
+          const parsed = JSON.parse(saved) as WildlifeObservation[];
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setObservations(parsed);
+            setSelectedObservationId(parsed[0]?.id ?? null);
+          }
+        }
+      } catch {
+        // ignore storage errors
+      } finally {
+        if (!cancelled) setHydrated(true);
+      }
+    }
+    hydrate();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(OBSERVATIONS_STORAGE_KEY, JSON.stringify(observations));
+    } catch {
+      // ignore storage quota errors (e.g. large base64 media)
+    }
+  }, [observations, hydrated]);
   const [audioWeight, setAudioWeight] = useState<number>(0.45);
   const [noveltyThreshold, setNoveltyThreshold] = useState<number>(0.72);
   const [selectedObservationId, setSelectedObservationId] = useState<string | null>(
@@ -59,6 +116,11 @@ export function ObservatoryProvider({ children }: { children: React.ReactNode })
   const addObservation = (obs: WildlifeObservation) => {
     setObservations((prev) => [obs, ...prev]);
     setSelectedObservationId(obs.id);
+    fetch(`${API_BASE}/api/observations`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(obs),
+    }).catch(() => {});
   };
 
   const updateObservationStatus = (
@@ -71,19 +133,20 @@ export function ObservatoryProvider({ children }: { children: React.ReactNode })
       >
     >,
   ) => {
+    const patch = {
+      status,
+      ...updates,
+      reviewedAt: updates?.reviewedAt ?? new Date().toISOString(),
+      reviewedBy: updates?.reviewedBy ?? "Dr. S. Menon",
+    };
     setObservations((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              status,
-              ...updates,
-              reviewedAt: updates?.reviewedAt ?? new Date().toISOString(),
-              reviewedBy: updates?.reviewedBy ?? "Dr. S. Menon",
-            }
-          : item,
-      ),
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item)),
     );
+    fetch(`${API_BASE}/api/observations/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    }).catch(() => {});
   };
 
   const stats = useMemo(() => {

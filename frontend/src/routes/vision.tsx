@@ -26,6 +26,7 @@ function CameraTrapVisionPage() {
 
   const handleImageUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setIsUploading(true);
     const reader = new FileReader();
@@ -56,7 +57,7 @@ function CameraTrapVisionPage() {
         const form = new FormData();
         form.append("file", file);
         form.append("confidence_threshold", "0.5");
-        const res = await fetch(apiUrl, { method: "POST", body: form });
+        const res = await fetch(apiUrl, { method: "POST", body: form, cache: "no-store" });
         if (!res.ok) {
           const errText = await res.text();
           throw new Error(`HTTP ${res.status}: ${errText}`);

@@ -36,9 +36,9 @@ const STORAGE_KEY = "wildsense_model_endpoints_v1";
 export function loadModelConfig(): ModelEndpointConfig {
   if (typeof window === "undefined") {
     return {
-      audioModelUrl: "http://localhost:8000/predict/audio",
-      visionModelUrl: "http://localhost:8001/predict/vision",
-      useLiveModels: false,
+      audioModelUrl: "http://127.0.0.1:8000/api/audio/analyze",
+      visionModelUrl: "http://127.0.0.1:8000/api/visual/analyze",
+      useLiveModels: true,
     };
   }
   try {
@@ -50,9 +50,9 @@ export function loadModelConfig(): ModelEndpointConfig {
     // ignore storage errors
   }
   return {
-    audioModelUrl: "http://localhost:8000/predict/audio",
-    visionModelUrl: "http://localhost:8001/predict/vision",
-    useLiveModels: false,
+    audioModelUrl: "http://127.0.0.1:8000/api/audio/analyze",
+    visionModelUrl: "http://127.0.0.1:8000/api/visual/analyze",
+    useLiveModels: true,
   };
 }
 
