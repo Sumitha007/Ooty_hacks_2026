@@ -1,6 +1,8 @@
 import argparse
 import csv
+import json
 import os
+from pathlib import Path
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
@@ -32,10 +34,16 @@ def main():
         default=8.0,
         help="Minimum Perch 2.0 raw logit to accept a species (default: 8.0)",
     )
+    parser.add_argument(
+        "--json-out",
+        default=None,
+        help="Optional path to save structured JSON output for multimodal fusion.",
+    )
     args = parser.parse_args()
 
     audio_path = args.audio_path
     expected = args.expected.strip().lower() if args.expected else None
+    repo_root = Path(__file__).resolve().parent.parent
 
     print(f"=== Testing: {audio_path} ===")
     audio, sr = librosa.load(audio_path, sr=32000, mono=True)
@@ -44,6 +52,27 @@ def main():
         print("Audio is empty.")
         print("\n=== Final Result ===")
         print("unknown species")
+        if args.json_out:
+            out_path = Path(args.json_out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(
+                json.dumps(
+                    {
+                        "audio_file": str(audio_path),
+                        "duration_seconds": 0.0,
+                        "sample_rate": sr,
+                        "birdnet_top": [],
+                        "perch_top": [],
+                        "birdnet_accepted": [],
+                        "perch_accepted": [],
+                        "shared_labels": [],
+                        "final_label": "unknown species",
+                        "final_source": "none",
+                    },
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
         return
     duration = len(audio) / sr
     print(f"Duration: {duration:.2f}s | Sample rate: {sr} Hz")
@@ -73,11 +102,11 @@ def main():
 
     # --- 2. Perch 2.0 (recording-level max raw logit across 5-second windows) ---
     print("\n=== Perch 2.0 (top 5 recording-level raw logits) ===")
-    perch_dir = r"audio_ai\models\perch_v2"
-    perch_model = tf.saved_model.load(perch_dir)
+    perch_dir = repo_root / "audio_ai" / "models" / "perch_v2"
+    perch_model = tf.saved_model.load(str(perch_dir))
     serve = perch_model.signatures["serving_default"]
 
-    with open(r"audio_ai\models\perch_v2\assets\labels.csv", encoding="utf-8") as f:
+    with (perch_dir / "assets" / "labels.csv").open(encoding="utf-8") as f:
         labels = [next(iter(r.values())).strip() for r in csv.DictReader(f)]
 
     win = 5 * sr
@@ -126,6 +155,8 @@ def main():
     print("\n=== Final Result ===")
     if shared:
         best_lbl, best_logit = shared[0]
+        final_label = best_lbl.lower()
+        final_source = "birdnet+perch"
         print(
             f"{best_lbl} (matched by both BirdNET 3.0 "
             f"[conf={bn_best[best_lbl.lower()]:.3f}] and Perch 2.0 "
@@ -133,12 +164,47 @@ def main():
         )
     elif bn_accepted:
         best_sci, best_conf = bn_accepted[0]
+        final_label = best_sci
+        final_source = "birdnet_v3"
         print(f"{best_sci} (BirdNET 3.0, conf={best_conf:.3f})")
     elif perch_accepted:
         best_lbl, best_logit = perch_accepted[0]
+        final_label = best_lbl.lower()
+        final_source = "perch_v2"
         print(f"{best_lbl} (Perch 2.0, raw_logit={best_logit:.3f})")
     else:
+        final_label = "unknown species"
+        final_source = "none"
         print("unknown species")
+
+    if args.json_out:
+        out_path = Path(args.json_out)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "audio_file": str(audio_path),
+            "duration_seconds": round(duration, 3),
+            "sample_rate": sr,
+            "birdnet_top": [
+                {"scientific_name": sci, "confidence": round(conf, 4)}
+                for sci, conf in bn_ranked[:5]
+            ],
+            "perch_top": [
+                {"scientific_name": labels[idx].strip().lower(), "raw_logit": round(float(max_logits[idx]), 4)}
+                for idx in ranking[:5]
+            ],
+            "birdnet_accepted": [
+                {"scientific_name": sci, "confidence": round(conf, 4)}
+                for sci, conf in bn_accepted
+            ],
+            "perch_accepted": [
+                {"scientific_name": lbl.lower(), "raw_logit": round(logit, 4)}
+                for lbl, logit in perch_accepted
+            ],
+            "shared_labels": [lbl.lower() for lbl, _ in shared],
+            "final_label": final_label,
+            "final_source": final_source,
+        }
+        out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     # --- 4. Optional accuracy check against --expected ---
     if expected:
