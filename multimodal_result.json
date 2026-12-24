@@ -1,0 +1,75 @@
+{
+  "image_result": null,
+  "audio_result": {
+    "audio_file": "C:\\Users\\HARRISH P\\Downloads\\speciesnet_model\\XC26 - Andean Potoo - Nyctibius maculosus.mp3",
+    "duration_seconds": 36.911,
+    "sample_rate": 32000,
+    "birdnet_top": [
+      {
+        "scientific_name": "nyctibius maculosus",
+        "confidence": 0.8247
+      },
+      {
+        "scientific_name": "thamnophilus caerulescens",
+        "confidence": 0.2553
+      },
+      {
+        "scientific_name": "corvus macrorhynchos",
+        "confidence": 0.2044
+      },
+      {
+        "scientific_name": "thamnophilus cryptoleucus",
+        "confidence": 0.2016
+      },
+      {
+        "scientific_name": "strix aluco",
+        "confidence": 0.1468
+      }
+    ],
+    "perch_top": [
+      {
+        "scientific_name": "egretta garzetta",
+        "raw_logit": 7.931
+      },
+      {
+        "scientific_name": "thamnophilus doliatus",
+        "raw_logit": 7.8943
+      },
+      {
+        "scientific_name": "corvus macrorhynchos",
+        "raw_logit": 7.8856
+      },
+      {
+        "scientific_name": "thamnophilus caerulescens",
+        "raw_logit": 7.5114
+      },
+      {
+        "scientific_name": "atrapsalta encaustica",
+        "raw_logit": 6.9307
+      }
+    ],
+    "birdnet_accepted": [
+      {
+        "scientific_name": "nyctibius maculosus",
+        "confidence": 0.8247
+      }
+    ],
+    "perch_accepted": [],
+    "shared_labels": [],
+    "final_label": "nyctibius maculosus",
+    "final_source": "birdnet_v3"
+  },
+  "fused_result": {
+    "fusion_status": "audio_only",
+    "final_species": [
+      "nyctibius maculosus"
+    ],
+    "summary": "nyctibius maculosus",
+    "note": "Classified from audio; image was missing, blank, or unknown species."
+  },
+  "thresholds": {
+    "min_image_conf": 0.5,
+    "min_bn_conf": 0.5,
+    "min_perch_logit": 8.0
+  }
+}
