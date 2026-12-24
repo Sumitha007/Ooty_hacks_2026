@@ -1,0 +1,630 @@
+{
+ "info": {
+  "format_version": "20261015"
+ },
+ "predictions": [
+  {
+   "filepath": "test_sample/5a2e14a8-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank",
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum"
+      ],
+      "scores": [
+       0.6284,
+       0.1674
+      ]
+     },
+     "processed_classification": {
+      "class": "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank",
+      "score": 0.6284,
+      "source": "classifier"
+     }
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14a9-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "9212982e-8a58-4775-a6ac-e9a43110d8f5;mammalia;carnivora;felidae;felis;catus;domestic cat",
+       "3d80f1d6-b1df-4966-9ff4-94053c7a902a;mammalia;carnivora;canidae;canis;familiaris;domestic dog"
+      ],
+      "scores": [
+       0.6167,
+       0.2982
+      ]
+     },
+     "processed_classification": {
+      "class": "eeeb5d26-2a47-4d01-a3de-10b33ec0aee4;mammalia;carnivora;;;;carnivorous mammal",
+      "score": 0.9178,
+      "source": "classifier+rollup_to_order"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8844,
+     "bbox": [
+      0.2539,
+      0.7938,
+      0.1875,
+      0.2048
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14aa-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+       "9212982e-8a58-4775-a6ac-e9a43110d8f5;mammalia;carnivora;felidae;felis;catus;domestic cat"
+      ],
+      "scores": [
+       0.9998,
+       0.0001
+      ]
+     },
+     "processed_classification": {
+      "class": "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+      "score": 0.9998,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8333,
+     "bbox": [
+      0.2148,
+      0.7068,
+      0.2861,
+      0.1901
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14ac-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "e4d1e892-0e4b-475a-a8ac-b5c3502e0d55;mammalia;rodentia;sciuridae;;;sciuridae family",
+       "e07c537d-08b8-4c31-9768-51e4adf5a5ab;mammalia;rodentia;sciuridae;sciurus;niger;eastern fox squirrel"
+      ],
+      "scores": [
+       0.9884,
+       0.0022
+      ]
+     },
+     "processed_classification": {
+      "class": "e4d1e892-0e4b-475a-a8ac-b5c3502e0d55;mammalia;rodentia;sciuridae;;;sciuridae family",
+      "score": 0.9884,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8382,
+     "bbox": [
+      0.6035,
+      0.4685,
+      0.1338,
+      0.091
+     ]
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0152,
+     "bbox": [
+      0.0,
+      0.4873,
+      0.0605,
+      0.1365
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14ad-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "b57debc1-dff2-48d3-a400-f2b5021e71b0;mammalia;carnivora;procyonidae;procyon;lotor;northern raccoon",
+       "ba76d46e-25de-45e2-90a8-bd279b650f7c;mammalia;carnivora;felidae;lynx;rufus;bobcat"
+      ],
+      "scores": [
+       0.9966,
+       0.0021
+      ]
+     },
+     "processed_classification": {
+      "class": "b57debc1-dff2-48d3-a400-f2b5021e71b0;mammalia;carnivora;procyonidae;procyon;lotor;northern raccoon",
+      "score": 0.9966,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.7001,
+     "bbox": [
+      0.8018,
+      0.7416,
+      0.1436,
+      0.1968
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14b6-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "9282b7e4-f3b0-4ef3-9741-cae7f7bd346a;mammalia;carnivora;mephitidae;mephitis;mephitis;striped skunk",
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum"
+      ],
+      "scores": [
+       0.8427,
+       0.1176
+      ]
+     },
+     "processed_classification": {
+      "class": "9282b7e4-f3b0-4ef3-9741-cae7f7bd346a;mammalia;carnivora;mephitidae;mephitis;mephitis;striped skunk",
+      "score": 0.8427,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8776,
+     "bbox": [
+      0.4346,
+      0.7938,
+      0.166,
+      0.1794
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14b8-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+       "9212982e-8a58-4775-a6ac-e9a43110d8f5;mammalia;carnivora;felidae;felis;catus;domestic cat"
+      ],
+      "scores": [
+       0.9998,
+       0.0001
+      ]
+     },
+     "processed_classification": {
+      "class": "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+      "score": 0.9998,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.9031,
+     "bbox": [
+      0.1543,
+      0.7363,
+      0.2695,
+      0.2557
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14bb-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+       "9212982e-8a58-4775-a6ac-e9a43110d8f5;mammalia;carnivora;felidae;felis;catus;domestic cat"
+      ],
+      "scores": [
+       0.7254,
+       0.1046
+      ]
+     },
+     "processed_classification": {
+      "class": "b59e826f-4cdc-4173-a278-8381cac17d78;mammalia;didelphimorphia;didelphidae;didelphis;;didelphis species",
+      "score": 0.7254,
+      "source": "classifier+rollup_to_genus"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.0116,
+     "bbox": [
+      0.0,
+      0.0013,
+      0.998,
+      0.9987
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14be-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "6c09fa63-2acc-4915-a60b-bd8cee40aedb;mammalia;lagomorpha;leporidae;;;rabbit and hare family",
+       "e4d1e892-0e4b-475a-a8ac-b5c3502e0d55;mammalia;rodentia;sciuridae;;;sciuridae family"
+      ],
+      "scores": [
+       0.999,
+       0.0007
+      ]
+     },
+     "processed_classification": {
+      "class": "6c09fa63-2acc-4915-a60b-bd8cee40aedb;mammalia;lagomorpha;leporidae;;;rabbit and hare family",
+      "score": 0.999,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8294,
+     "bbox": [
+      0.4258,
+      0.407,
+      0.0723,
+      0.1299
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14ca-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "e2895ed5-780b-48f6-8a11-9e27cb594511;;;;;;vehicle",
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank"
+      ],
+      "scores": [
+       0.9999,
+       0.0
+      ]
+     },
+     "processed_classification": {
+      "class": "e2895ed5-780b-48f6-8a11-9e27cb594511;;;;;;vehicle",
+      "score": 0.9675,
+      "source": "detector"
+     }
+    },
+    {
+     "category": "3",
+     "label": "vehicle",
+     "conf": 0.9675,
+     "bbox": [
+      0.1455,
+      0.0,
+      0.8535,
+      0.7266
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14cc-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+       "b57debc1-dff2-48d3-a400-f2b5021e71b0;mammalia;carnivora;procyonidae;procyon;lotor;northern raccoon"
+      ],
+      "scores": [
+       0.9967,
+       0.0018
+      ]
+     },
+     "processed_classification": {
+      "class": "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+      "score": 0.9967,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.7636,
+     "bbox": [
+      0.1836,
+      0.4766,
+      0.1455,
+      0.1071
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14cd-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "9212982e-8a58-4775-a6ac-e9a43110d8f5;mammalia;carnivora;felidae;felis;catus;domestic cat",
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum"
+      ],
+      "scores": [
+       0.4044,
+       0.3699
+      ]
+     },
+     "processed_classification": {
+      "class": "f2d233e3-80e3-433d-9687-e29ecc7a467a;mammalia;;;;;mammal",
+      "score": 0.8928,
+      "source": "classifier+rollup_to_class"
+     }
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14d4-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "b57debc1-dff2-48d3-a400-f2b5021e71b0;mammalia;carnivora;procyonidae;procyon;lotor;northern raccoon",
+       "f1856211-cfb7-4a5b-9158-c0f72fd09ee6;;;;;;blank"
+      ],
+      "scores": [
+       0.5892,
+       0.201
+      ]
+     },
+     "processed_classification": {
+      "class": "eeeb5d26-2a47-4d01-a3de-10b33ec0aee4;mammalia;carnivora;;;;carnivorous mammal",
+      "score": 0.6588,
+      "source": "classifier+rollup_to_order"
+     }
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14d6-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+       "9212982e-8a58-4775-a6ac-e9a43110d8f5;mammalia;carnivora;felidae;felis;catus;domestic cat"
+      ],
+      "scores": [
+       0.9981,
+       0.0011
+      ]
+     },
+     "processed_classification": {
+      "class": "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+      "score": 0.9981,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.6817,
+     "bbox": [
+      0.7246,
+      0.3146,
+      0.1533,
+      0.1084
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  },
+  {
+   "filepath": "test_sample/5a2e14d8-23d2-11e8-a6a3-ec086b02610b.jpg",
+   "detections": [
+    {
+     "category": "0",
+     "label": "whole_image_classification",
+     "conf": 1.0,
+     "bbox": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+     ],
+     "raw_classifications": {
+      "classes": [
+       "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+       "b57debc1-dff2-48d3-a400-f2b5021e71b0;mammalia;carnivora;procyonidae;procyon;lotor;northern raccoon"
+      ],
+      "scores": [
+       0.9979,
+       0.0009
+      ]
+     },
+     "processed_classification": {
+      "class": "87be3a5c-e60a-4e7e-88c7-21544914d067;mammalia;didelphimorphia;didelphidae;didelphis;virginiana;virginia opossum",
+      "score": 0.9979,
+      "source": "classifier"
+     }
+    },
+    {
+     "category": "1",
+     "label": "animal",
+     "conf": 0.8038,
+     "bbox": [
+      0.0967,
+      0.4779,
+      0.126,
+      0.1191
+     ]
+    }
+   ],
+   "model_version": "4.0.3b"
+  }
+ ]
+}

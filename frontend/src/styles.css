@@ -1,0 +1,178 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-audio: var(--audio);
+  --color-vision: var(--vision);
+  --color-fusion: var(--fusion);
+  --color-novelty: var(--novelty);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.976 0.008 110);
+  --foreground: oklch(0.2 0.025 160);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.025 160);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.36 0.08 162);
+  --primary-foreground: oklch(0.985 0.005 140);
+  --secondary: oklch(0.945 0.015 145);
+  --secondary-foreground: oklch(0.25 0.04 160);
+  --muted: oklch(0.948 0.01 120);
+  --muted-foreground: oklch(0.49 0.022 155);
+  --accent: oklch(0.935 0.022 155);
+  --accent-foreground: oklch(0.24 0.05 162);
+  --destructive: oklch(0.55 0.21 27);
+  --destructive-foreground: oklch(0.985 0.003 247);
+  --border: oklch(0.895 0.014 140);
+  --input: oklch(0.895 0.014 140);
+  --ring: oklch(0.45 0.09 162);
+
+  /* Modality semantic tokens */
+  --audio: oklch(0.52 0.13 200);
+  --vision: oklch(0.48 0.12 155);
+  --fusion: oklch(0.42 0.14 265);
+  --novelty: oklch(0.68 0.16 58);
+
+  --chart-1: oklch(0.46 0.12 158);
+  --chart-2: oklch(0.54 0.12 205);
+  --chart-3: oklch(0.69 0.15 62);
+  --chart-4: oklch(0.48 0.13 268);
+  --chart-5: oklch(0.58 0.16 24);
+
+  --sidebar: oklch(0.96 0.012 140);
+  --sidebar-foreground: oklch(0.22 0.028 160);
+  --sidebar-primary: oklch(0.36 0.08 162);
+  --sidebar-primary-foreground: oklch(0.985 0.005 140);
+  --sidebar-accent: oklch(0.918 0.024 152);
+  --sidebar-accent-foreground: oklch(0.22 0.05 162);
+  --sidebar-border: oklch(0.885 0.016 142);
+  --sidebar-ring: oklch(0.45 0.09 162);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.15 0.018 165);
+  --foreground: oklch(0.94 0.012 140);
+  --card: oklch(0.195 0.02 165);
+  --card-foreground: oklch(0.94 0.012 140);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.68 0.13 158);
+  --primary-foreground: oklch(0.14 0.025 165);
+  --secondary: oklch(0.25 0.025 165);
+  --secondary-foreground: oklch(0.92 0.015 145);
+  --muted: oklch(0.24 0.02 165);
+  --muted-foreground: oklch(0.68 0.022 150);
+  --accent: oklch(0.265 0.032 162);
+  --accent-foreground: oklch(0.93 0.02 150);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.98 0.005 247);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.65 0.13 158);
+
+  --audio: oklch(0.7 0.13 205);
+  --vision: oklch(0.72 0.14 155);
+  --fusion: oklch(0.71 0.14 275);
+  --novelty: oklch(0.78 0.15 68);
+
+  --chart-1: oklch(0.7 0.14 156);
+  --chart-2: oklch(0.7 0.13 205);
+  --chart-3: oklch(0.78 0.15 68);
+  --chart-4: oklch(0.71 0.14 275);
+  --chart-5: oklch(0.7 0.16 25);
+
+  --sidebar: oklch(0.135 0.018 165);
+  --sidebar-foreground: oklch(0.92 0.012 145);
+  --sidebar-primary: oklch(0.68 0.13 158);
+  --sidebar-primary-foreground: oklch(0.14 0.025 165);
+  --sidebar-accent: oklch(0.235 0.03 162);
+  --sidebar-accent-foreground: oklch(0.94 0.015 145);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.65 0.13 158);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.observatory-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
