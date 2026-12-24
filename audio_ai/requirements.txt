@@ -1,14 +1,60 @@
-# Wildlife Audio AI dependencies
-# Versions observed in the working Google Colab environment
+# ==============================================================================
+# Wildlife Audio AI (BirdNET 3.0 + Perch 2.0) — Requirements & Teammate Setup
+# ==============================================================================
+# Requires Python 3.11 - 3.14 (tested locally on Windows with Python 3.12.12).
+#
+# Quick Setup (run from the repository root: Ooty_hacks_2026/):
+#
+# 1. Clone repo & pull image model weights (if you also need the image module):
+#      git clone https://github.com/Sumitha007/Ooty_hacks_2026.git
+#      cd Ooty_hacks_2026
+#      git checkout audio-ai
+#      git lfs pull
+#
+# 2. Create a Python 3.12 virtual environment for audio_ai:
+#      Windows (PowerShell, with uv):
+#        uv venv --python 3.12 audio_ai\.venv
+#        uv pip install --python audio_ai\.venv\Scripts\python.exe -r audio_ai\requirements.txt
+#
+#      Windows (standard Python 3.12):
+#        py -3.12 -m venv audio_ai\.venv
+#        audio_ai\.venv\Scripts\pip install -r audio_ai\requirements.txt
+#
+#      Linux / macOS:
+#        python3.12 -m venv audio_ai/.venv
+#        audio_ai/.venv/bin/pip install -r audio_ai/requirements.txt
+#
+# 3. Download both pretrained audio models once (not stored in Git):
+#      Windows (PowerShell):
+#        mkdir audio_ai\models\perch_v2, audio_ai\models\birdnet_v3 -Force
+#        .\audio_ai\.venv\Scripts\python.exe -c "import kagglehub, shutil; p = kagglehub.model_download('google/bird-vocalization-classifier/tensorFlow2/perch_v2_cpu'); shutil.copytree(p, r'audio_ai\models\perch_v2', dirs_exist_ok=True); print('Perch 2.0 ready:', p)"
+#        .\audio_ai\.venv\Scripts\python.exe -c "import birdnet; m = birdnet.load('acoustic', '3.0', 'onnx'); print('BirdNET 3.0 ready! Classes:', m.get_n_classes())"
+#        Copy-Item "$env:APPDATA\birdnet\acoustic-models\v3.0\*" "audio_ai\models\birdnet_v3" -Recurse -Force
+#
+# 4. Test an audio file (prints BirdNET 3.0, Perch 2.0, and "unknown species" fallback):
+#      .\audio_ai\.venv\Scripts\python.exe audio_ai\test_audio.py "path\to\audio.mp3"
+#
+#    Optional accuracy check against a known species:
+#      .\audio_ai\.venv\Scripts\python.exe audio_ai\test_audio.py "path\to\audio.mp3" --expected "Nyctibius maculosus"
+#
+#    Optional image module dependencies (separate venv, Python 3.9 - 3.14):
+#      pip install speciesnet megadetector-utils
+#      python -m speciesnet.scripts.run_model --folders ".\test_sample" --predictions_json "test_predictions.json"
+#      python check_animals.py
+# ==============================================================================
 
+# Core Audio AI dependencies (Windows / Linux / macOS)
 birdnet==1.8.0
-numpy==2.4.6
+numpy>=2.0
 pandas==2.2.3
 librosa==0.11.0
-tensorflow==2.22.0
-onnxruntime==1.32.0
-soundfile==0.14.0
+tensorflow>=2.22.0
+onnxruntime>=1.32.0
+soundfile>=0.14.0
+kagglehub>=1.0.2
 
-# Perch 2.0
-# Installed from the official Google Research repository
-git+https://github.com/google-research/perch-hoplite.git
+# Perch 2.0 Python wrapper (Linux / macOS / Google Colab ONLY):
+# Skipped here because its dependency `s2geometry==0.14.0` has no Windows wheel.
+# On Windows, step 3 above downloads the official Perch 2.0 SavedModel via kagglehub.
+# On Linux / macOS / Google Colab, install it with:
+#   pip install git+https://github.com/google-research/perch-hoplite.git
