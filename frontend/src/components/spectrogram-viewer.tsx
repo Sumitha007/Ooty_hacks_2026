@@ -47,7 +47,7 @@ export function SpectrogramViewer({
         const freqNorm = 1 - r / rows; // top = high freq
         const freqHz = freqNorm * 8000;
         let harmonicEnergy = 0;
-        for (const h of audio.harmonics) {
+        for (const h of audio.harmonics ?? [audio.peakFreqHz ?? 2400]) {
           const dist = Math.abs(freqHz - h) / 700;
           harmonicEnergy = Math.max(harmonicEnergy, Math.exp(-dist * dist));
         }
@@ -164,8 +164,8 @@ export function SpectrogramViewer({
               <span className="font-mono">{audio.clipName}</span>
             </div>
             <div className="text-[11px] text-muted-foreground tabular-nums">
-              {audio.durationSec.toFixed(1)}s · {(audio.sampleRateHz / 1000).toFixed(0)} kHz · SNR{" "}
-              {audio.snrDb.toFixed(1)} dB
+              {(audio.durationSec ?? 5.0).toFixed(1)}s · {((audio.sampleRateHz ?? 32000) / 1000).toFixed(0)} kHz · SNR{" "}
+              {(audio.snrDb ?? 15.0).toFixed(1)} dB
             </div>
           </div>
         </div>
@@ -212,9 +212,9 @@ export function SpectrogramViewer({
         )}
 
         <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-slate-400">
-          <span>{audio.freqRangeHz[0]} Hz</span>
-          <span>Harmonics: {audio.harmonics.slice(0, 3).join(" / ")} Hz</span>
-          <span>{audio.freqRangeHz[1]} Hz</span>
+          <span>{(audio.freqRangeHz ?? [300, 6000])[0]} Hz</span>
+          <span>Harmonics: {(audio.harmonics ?? [2400]).slice(0, 3).join(" / ")} Hz</span>
+          <span>{(audio.freqRangeHz ?? [300, 6000])[1]} Hz</span>
         </div>
       </div>
     </div>
