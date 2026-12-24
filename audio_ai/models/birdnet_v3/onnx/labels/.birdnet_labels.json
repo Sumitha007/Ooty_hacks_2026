@@ -1,0 +1,194 @@
+{
+  "files": {
+    "bg.txt": {
+      "mtime_ns": 1798085556443622200,
+      "sha256": "77079baa182d9da7bf9315b35f8cb622bf1f33a06d5db33bd92b498dd785cad6",
+      "size": 692054
+    },
+    "ca.txt": {
+      "mtime_ns": 1798085556458421000,
+      "sha256": "73e6f5908fd9323be2729269ec85ea2a43ee7a3c99ef633557c1de6c2ba9626b",
+      "size": 477916
+    },
+    "cs.txt": {
+      "mtime_ns": 1798085556470348500,
+      "sha256": "e6f8bd82e53fcb45c722cac79f0858400b672d2c2364c32c91fa469e83480c99",
+      "size": 479579
+    },
+    "cy.txt": {
+      "mtime_ns": 1798085556480254000,
+      "sha256": "05c7c32b46fa081d41b392604351659c3f7afe65e6f2e0b4a3251bcf83195cc9",
+      "size": 459987
+    },
+    "da.txt": {
+      "mtime_ns": 1798085556492260700,
+      "sha256": "788c0e5252b447861699885a9be0a20bbaff36bde54a620149575585da9a8c46",
+      "size": 452020
+    },
+    "de.txt": {
+      "mtime_ns": 1798085556502901600,
+      "sha256": "f5e9f81391c56635cf1601e753d0abe0d6feeb52d681ad2af89577d579197b90",
+      "size": 458526
+    },
+    "en_us.txt": {
+      "mtime_ns": 1798085556512927400,
+      "sha256": "e08c712398655151efff9eb67c6f2f54494f56a85ea17190e4bf6b52efbe66c1",
+      "size": 470039
+    },
+    "es.txt": {
+      "mtime_ns": 1798085556523447300,
+      "sha256": "ec1ee30ecdb2c64f3f4ce73c343b968847cdd0a1d20251d13172287ac8e1a627",
+      "size": 469006
+    },
+    "es_ec.txt": {
+      "mtime_ns": 1798085556538167600,
+      "sha256": "1dbc78d167db746e7acdfedb1ff53d562e82e9841b232dc093ee0a1b20608215",
+      "size": 471012
+    },
+    "es_es.txt": {
+      "mtime_ns": 1798085556549788800,
+      "sha256": "bbac844bc8cbe14c915cc15d286e184552bc786fafa4d04eb7b8f07855c8ac57",
+      "size": 469006
+    },
+    "es_mx.txt": {
+      "mtime_ns": 1798085556561235300,
+      "sha256": "6f3b25a1b58931abb0601cf5fce7893a5f40f6e90c4fcbac55f7ad42327bb824",
+      "size": 469953
+    },
+    "fa.txt": {
+      "mtime_ns": 1798085556573255700,
+      "sha256": "8fcd7dbaf5dacdf0bc7024b64229bed6a523bfdce47afce3941a910929b6f4e4",
+      "size": 543137
+    },
+    "fi.txt": {
+      "mtime_ns": 1798085556588606200,
+      "sha256": "fe51863d48c666047b280e326c0fb9a2da8471afdfe3edeaa58930d8f7d6cdaf",
+      "size": 443576
+    },
+    "fr.txt": {
+      "mtime_ns": 1798085556600158600,
+      "sha256": "0b8f7348752996da919a602d085e32ccbc65177f3652db0b1d4ee0535ceac9a7",
+      "size": 472701
+    },
+    "hr.txt": {
+      "mtime_ns": 1798085556611701100,
+      "sha256": "4b119ae2160a34eb561f447859efdea15d2fec80e79f23bcdbbe780ea34971ee",
+      "size": 460592
+    },
+    "ja.txt": {
+      "mtime_ns": 1798085556625298000,
+      "sha256": "3ba204587cab3d458e25e1794686c2e58be3e752722289bce0b8fa6a48c6e8fe",
+      "size": 555635
+    },
+    "lt.txt": {
+      "mtime_ns": 1798085556638211300,
+      "sha256": "20964dd5adf49f1f80670c90afc130545b0bbd08750181c14a3e856d33c1c448",
+      "size": 512346
+    },
+    "nl.txt": {
+      "mtime_ns": 1798085556652739100,
+      "sha256": "182e2cde48f74fba2524287104f936eab8fe270a2fb91e1114d44949f1773530",
+      "size": 451192
+    },
+    "no.txt": {
+      "mtime_ns": 1798085556667105200,
+      "sha256": "7a53955b9e6914d06c958b7089b85552d02a9112dd00c84c3a64d9d432a9ad45",
+      "size": 421384
+    },
+    "pl.txt": {
+      "mtime_ns": 1798085556679172000,
+      "sha256": "0685def6b5829f617cb22c117ac90c9ebf920a99281ffbe4731465376cc14757",
+      "size": 473548
+    },
+    "pt.txt": {
+      "mtime_ns": 1798085556692799600,
+      "sha256": "a570fd890476a60b24471f54134f3c5154cc29ec5a03a2357019bb47f52f3b3a",
+      "size": 481952
+    },
+    "pt_pt.txt": {
+      "mtime_ns": 1798085556707554900,
+      "sha256": "398b279b3078447bac6d41637b4b0355dd16525e1dc74c473475a276fe754ac0",
+      "size": 482269
+    },
+    "ru.txt": {
+      "mtime_ns": 1798085556723906900,
+      "sha256": "b731e5d4f5392f43e0f87d6e3a266b8d16c9252df0dedf2126a7b74f4d4bfc25",
+      "size": 659316
+    },
+    "sk.txt": {
+      "mtime_ns": 1798085556735918200,
+      "sha256": "d93b16c7d1f15b47e19b6309a5f5c13f049424da486b093678f5b0ac10979539",
+      "size": 475168
+    },
+    "sr.txt": {
+      "mtime_ns": 1798085556749565200,
+      "sha256": "4ec1d163bd4b66a28cf40c47da57649f46fecff45ed9f6614ed027f0d5b3506d",
+      "size": 487509
+    },
+    "sv.txt": {
+      "mtime_ns": 1798085556760653900,
+      "sha256": "3f8ea2a13201c80ab35420d7a00334a5b5ae7421d5edda1cda8fac475c13e8cd",
+      "size": 448303
+    },
+    "tr.txt": {
+      "mtime_ns": 1798085556772607400,
+      "sha256": "253a60dc7670761a85a4fe54b8adfdd6a1438193e4e947038dc8aa9af6f9eb69",
+      "size": 493926
+    },
+    "uk.txt": {
+      "mtime_ns": 1798085556785932400,
+      "sha256": "a48d004ccf9b062fc6e6042e5b8732313b9f7da52eb6d2a5fcdf50ca6cab7a07",
+      "size": 641429
+    },
+    "zh.txt": {
+      "mtime_ns": 1798085556801510700,
+      "sha256": "04159eead1e586df1573c18ffeed6f194468a00f9fe82d5d272537bf14eb8947",
+      "size": 411850
+    }
+  },
+  "generator": "acoustic_v3_0",
+  "generator_version": 5,
+  "inputs": {
+    "labels": {
+      "mtime_ns": 1798085555805918500,
+      "sha256": "88d976477fac81127ac8ac4c215c37749d0a6537944112ea606d321317cb7640",
+      "size": 8007144,
+      "url": "https://zenodo.org/records/24362980/files/BirdNET+_V3.0_Global_12K_Labels.csv"
+    }
+  },
+  "languages": {
+    "bg": "common_name_bg",
+    "ca": "common_name_ca",
+    "cs": "common_name_cs",
+    "cy": "common_name_cy",
+    "da": "common_name_da",
+    "de": "common_name_de",
+    "en_us": "common_name",
+    "es": "common_name_es",
+    "es_ec": "common_name_es_EC",
+    "es_es": "common_name_es_ES",
+    "es_mx": "common_name_es_MX",
+    "fa": "common_name_fa",
+    "fi": "common_name_fi",
+    "fr": "common_name_fr",
+    "hr": "common_name_hr",
+    "ja": "common_name_ja",
+    "lt": "common_name_lt",
+    "nl": "common_name_nl",
+    "no": "common_name_no",
+    "pl": "common_name_pl",
+    "pt": "common_name_pt",
+    "pt_pt": "common_name_pt_PT",
+    "ru": "common_name_ru",
+    "sk": "common_name_sk",
+    "sr": "common_name_sr",
+    "sv": "common_name_sv",
+    "tr": "common_name_tr",
+    "uk": "common_name_uk",
+    "zh": "common_name_zh-CN"
+  },
+  "manifest_version": 1,
+  "stats": {
+    "n_entries": 11725
+  }
+}
