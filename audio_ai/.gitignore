@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+*.pt
+*.pth
+*.wav
+*.ogg
+*.mp3
+.DS_Store

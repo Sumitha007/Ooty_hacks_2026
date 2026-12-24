@@ -1,0 +1,99 @@
+{
+    "schema_version": "2.0",
+    "audio_file": "brnowl_iNat639129.ogg",
+    "duration_seconds": 5.538,
+    "sample_rate": 32000,
+    "models": [
+        "BirdNET 3.0",
+        "Perch 2.0"
+    ],
+    "birdnet_segment_predictions": [
+        {
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "scientific_name": "Tyto furcata",
+            "common_name": "American Barn Owl",
+            "confidence": 0.8841062784194946
+        },
+        {
+            "start_time": 0.0,
+            "end_time": 3.0,
+            "scientific_name": "Bubo virginianus",
+            "common_name": "Great Horned Owl",
+            "confidence": 0.47605568170547485
+        },
+        {
+            "start_time": 3.0,
+            "end_time": 5.537968635559082,
+            "scientific_name": "Bubo virginianus",
+            "common_name": "Great Horned Owl",
+            "confidence": 0.9276756048202515
+        }
+    ],
+    "perch_recording_predictions": [
+        {
+            "species_name": "Tyto furcata",
+            "raw_logit": 2.013662338256836,
+            "present_in_birdnet_recording": true
+        },
+        {
+            "species_name": "Bubo virginianus",
+            "raw_logit": 0.7357807159423828,
+            "present_in_birdnet_recording": true
+        },
+        {
+            "species_name": "Tyto javanica",
+            "raw_logit": -0.8802003860473633,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Tyto alba",
+            "raw_logit": -1.4242057800292969,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Streptopelia orientalis",
+            "raw_logit": -2.169252872467041,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Nucifraga columbiana",
+            "raw_logit": -2.394014358520508,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Patagioenas speciosa",
+            "raw_logit": -2.8061208724975586,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Cyanopica cyanus",
+            "raw_logit": -2.8575901985168457,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Columba palumbus",
+            "raw_logit": -2.961421489715576,
+            "present_in_birdnet_recording": false
+        },
+        {
+            "species_name": "Gracupica nigricollis",
+            "raw_logit": -2.98222017288208,
+            "present_in_birdnet_recording": false
+        }
+    ],
+    "recording_level_label_overlap": [
+        "Tyto furcata",
+        "Bubo virginianus"
+    ],
+    "agreement": [
+        "Tyto furcata",
+        "Bubo virginianus"
+    ],
+    "score_information": {
+        "BirdNET": "Sigmoid confidence; segment-level score",
+        "Perch": "Raw logit; recording-level maximum across frames",
+        "scores_are_directly_comparable": false
+    },
+    "interpretation_note": "Predictions are model-generated candidates, not confirmed species detections. Recording-level label overlap indicates shared species labels only; it is not synchronized temporal agreement or independent confirmation."
+}
